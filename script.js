@@ -245,15 +245,37 @@ if (simGrid) {
   });
 }
 
-/* ---------- Vidéo d'archive : pause à la fermeture ---------- */
+/* ---------- Vidéos : bouton lecture, une seule vidéo à la fois ---------- */
 
-const videoArchive = document.querySelector(".video-archive");
-if (videoArchive) {
-  const archivedVideo = videoArchive.querySelector("video");
-  videoArchive.addEventListener("toggle", () => {
-    if (!videoArchive.open) archivedVideo.pause();
+document.querySelectorAll(".reel").forEach((reel) => {
+  const video = reel.querySelector("video");
+  const play = reel.querySelector(".reel-play");
+  if (!video || !play) return;
+
+  // Sans JavaScript, la vidéo garde ses commandes natives.
+  video.controls = false;
+  play.hidden = false;
+
+  play.addEventListener("click", () => {
+    play.hidden = true;
+    video.controls = true;
+    video.play().catch(() => {});
   });
-}
+
+  video.addEventListener("play", () => {
+    play.hidden = true;
+    video.controls = true;
+  });
+});
+
+const pageVideos = document.querySelectorAll("video");
+pageVideos.forEach((video) => {
+  video.addEventListener("play", () => {
+    pageVideos.forEach((other) => {
+      if (other !== video && !other.paused) other.pause();
+    });
+  });
+});
 
 /* ---------- Apparition au défilement ---------- */
 
