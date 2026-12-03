@@ -31,7 +31,23 @@
       gtag('config', 'G-B8XGBJY0KL');
     </script>
     <link rel="stylesheet" href="styles.css">
-    <script>document.documentElement.classList.add("js");</script>
+    <script>
+      /* Langue : choix enregistré, sinon ?lang=fr|en, sinon langue du navigateur
+         (français si elle commence par « fr », anglais sinon). */
+      (function () {
+        var d = document.documentElement, lang = null;
+        try { lang = localStorage.getItem("pixel-lang"); } catch (e) {}
+        var q = /[?&]lang=(fr|en)\b/i.exec(location.search);
+        if (q) lang = q[1].toLowerCase();
+        if (lang !== "fr" && lang !== "en") {
+          var nav = (navigator.languages && navigator.languages[0]) || navigator.language || "";
+          lang = /^fr/i.test(nav) ? "fr" : "en";
+        }
+        d.lang = lang;
+        d.classList.add("js");
+        if (lang === "en") d.classList.add("i18n-pending");
+      })();
+    </script>
     <script type="application/ld+json">
       {
         "@context": "https://schema.org",
@@ -82,6 +98,7 @@
           <a href="#usages">Usages</a>
           <a href="#videos">Vidéos</a>
         </nav>
+        <button class="lang-toggle" type="button" data-lang-toggle aria-label="Switch to English" lang="en">EN</button>
         <a class="button button-small" href="#contact">Nous contacter</a>
         <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="site-nav">
           <span class="menu-toggle-bars" aria-hidden="true"></span>
@@ -578,6 +595,7 @@
       </div>
     </footer>
 
+    <script src="i18n.js"></script>
     <script src="script.js"></script>
   </body>
 </html>

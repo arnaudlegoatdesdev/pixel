@@ -260,6 +260,43 @@ h4 {
   border-left: 8px solid currentColor;
 }
 
+/* ---------- Langue ---------- */
+
+/* Le temps d'appliquer l'anglais, la page reste cachée (au plus 1,2 s). */
+.i18n-pending body {
+  visibility: hidden;
+  animation: i18n-reveal 0s 1.2s forwards;
+}
+
+@keyframes i18n-reveal {
+  to { visibility: visible; }
+}
+
+.lang-toggle {
+  min-width: 44px;
+  min-height: 40px;
+  padding: 0 12px;
+  background: transparent;
+  border: 1px solid var(--line-strong);
+  border-radius: var(--radius-sm);
+  color: var(--white);
+  font: inherit;
+  font-size: 0.85rem;
+  font-weight: 640;
+  letter-spacing: 0.06em;
+  cursor: pointer;
+  transition: border-color 180ms var(--ease), background 180ms var(--ease), transform 140ms var(--ease);
+}
+
+.lang-toggle:hover {
+  border-color: var(--cyan-soft);
+  background: rgba(183, 227, 232, 0.08);
+}
+
+.lang-toggle:active {
+  transform: scale(0.95);
+}
+
 /* ---------- En-tête ---------- */
 
 .topbar {
@@ -2006,7 +2043,7 @@ h4 {
     display: flex;
   }
 
-  .topbar-inner > .button-small {
+  .topbar-inner > .lang-toggle {
     margin-left: auto;
   }
 
@@ -2164,5 +2201,57 @@ h4 {
   *::after {
     transition-duration: 1ms !important;
     animation-duration: 1ms !important;
+  }
+}
+
+/* Ordinateur : le bouton de langue se rapproche du bouton Contact */
+@media (min-width: 981px) {
+  .topbar-inner > .lang-toggle + .button-small {
+    margin-left: -20px;
+  }
+}
+
+/* ---------- Réglages téléphone ---------- */
+
+/* Les petits carrés des pictogrammes restent groupés */
+.pillar .glyph {
+  align-self: start;
+  align-content: start;
+}
+
+.award-text strong {
+  text-wrap: balance;
+}
+
+/* Zones tactiles plus confortables */
+.brand {
+  padding-block: 10px;
+}
+
+.footer-award,
+.contact-email {
+  display: inline-block;
+  padding-block: 8px;
+}
+
+@media (max-width: 680px) {
+  :root {
+    --section-y: 64px;
+  }
+
+  .section-head {
+    margin-bottom: 32px;
+  }
+
+  .pillars-title {
+    margin-top: 48px;
+  }
+
+  .no-gas {
+    margin-top: 40px;
+  }
+
+  .hero {
+    padding-bottom: 48px;
   }
 }

@@ -1,5 +1,8 @@
 const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
 
+// Traduction : i18n.js fournit pixelI18n.t(). Sans lui, le texte reste en français.
+const t = (fr) => (window.pixelI18n ? window.pixelI18n.t(fr) : fr);
+
 /* ---------- En-tête : état au défilement + menu mobile ---------- */
 
 const topbar = document.querySelector(".topbar");
@@ -81,7 +84,7 @@ if (surface) {
     el.style.gridColumn = `${obj.c + 1} / span ${obj.w}`;
     el.style.gridRow = `${obj.r + 1} / span ${obj.h}`;
     const label = document.createElement("span");
-    label.textContent = obj.label;
+    label.textContent = t(obj.label);
     el.appendChild(label);
     surface.appendChild(el);
     return el;
@@ -162,7 +165,7 @@ if (simGrid) {
     const cell = document.createElement("button");
     cell.type = "button";
     cell.className = "sim-cell";
-    cell.setAttribute("aria-label", `Pixel ${i + 1}, éteint`);
+    cell.setAttribute("aria-label", `Pixel ${i + 1}, ${t("éteint")}`);
     simGrid.appendChild(cell);
   }
 
@@ -182,8 +185,8 @@ if (simGrid) {
     if (hotOut) hotOut.textContent = String(hot);
     if (coldOut) coldOut.textContent = String(cold);
     if (idleOut) idleOut.textContent = String(total - hot - cold);
-    if (hotLabel) hotLabel.textContent = hot > 1 ? "chauds" : "chaud";
-    if (coldLabel) coldLabel.textContent = cold > 1 ? "froids" : "froid";
+    if (hotLabel) hotLabel.textContent = t(hot > 1 ? "chauds" : "chaud");
+    if (coldLabel) coldLabel.textContent = t(cold > 1 ? "froids" : "froid");
   };
 
   const stateLabel = { hot: "chaud", cold: "froid", erase: "éteint" };
@@ -192,7 +195,7 @@ if (simGrid) {
     cell.classList.remove("is-hot", "is-cold");
     if (currentMode === "hot") cell.classList.add("is-hot");
     if (currentMode === "cold") cell.classList.add("is-cold");
-    cell.setAttribute("aria-label", `Pixel ${simCells.indexOf(cell) + 1}, ${stateLabel[currentMode]}`);
+    cell.setAttribute("aria-label", `Pixel ${simCells.indexOf(cell) + 1}, ${t(stateLabel[currentMode])}`);
     updateStatus();
   };
 
@@ -232,13 +235,22 @@ if (simGrid) {
   window.addEventListener("pointerup", stopPainting);
   window.addEventListener("pointercancel", stopPainting);
 
+  // Changement de langue : on réécrit les libellés des pixels et le compteur.
+  document.addEventListener("pixel:lang", () => {
+    simCells.forEach((c, i) => {
+      const state = c.classList.contains("is-hot") ? "chaud" : c.classList.contains("is-cold") ? "froid" : "éteint";
+      c.setAttribute("aria-label", `Pixel ${i + 1}, ${t(state)}`);
+    });
+    updateStatus();
+  });
+
   // Réinitialiser : la surface s'éteint en vague, de gauche à droite.
   document.querySelector(".sim-reset")?.addEventListener("click", () => {
     const stagger = reducedMotion.matches ? 0 : 35;
     simCells.forEach((c, i) => {
       setTimeout(() => {
         c.classList.remove("is-hot", "is-cold");
-        c.setAttribute("aria-label", `Pixel ${i + 1}, éteint`);
+        c.setAttribute("aria-label", `Pixel ${i + 1}, ${t("éteint")}`);
         updateStatus();
       }, (i % COLS) * stagger);
     });
