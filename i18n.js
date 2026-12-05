@@ -43,7 +43,7 @@
   "Pix'el est un système flexible et polyvalent de maintien au chaud ou au frais. Il s'active en présence d'un objet à réchauffer ou à refroidir, peu importe sa matière, et peut aussi se commander manuellement.": "Pix'el is a flexible, versatile system for keeping things hot or cool. It turns on when an object to be warmed or cooled is present, whatever its material, and can also be controlled manually.",
   "Chaque module fonctionne de manière indépendante et peut être associé à d'autres modules identiques, afin de composer une surface adaptée au contexte.": "Each module works independently and can be combined with other identical modules to build a surface suited to its setting.",
   "Ni gaz frigorifique, ni compresseur.": "No refrigerant gas, no compressor.",
-  "Le chaud comme le froid viennent d'un module à semi-conducteurs (effet Peltier), fixé sous la plaque. Pas de circuit frigorifique, pas de fluide à recharger.": "Both heat and cold come from a semiconductor module (Peltier effect) fixed under the plate. No refrigeration circuit, no fluid to refill.",
+  "Le chaud comme le froid viennent d'un module à semi-conducteurs, fixé sous la plaque. Pas de circuit frigorifique, pas de fluide à recharger.": "Both heat and cold come from a semiconductor module fixed under the plate. No refrigeration circuit, no fluid to refill.",
   "Aucun gaz frigorifique": "No refrigerant gas",
   "Aucun compresseur": "No compressor",
   "Aucune résistance électrique": "No heating element",
