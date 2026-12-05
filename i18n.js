@@ -238,9 +238,12 @@
       const src = video.dataset[current === "en" ? "srcEn" : "srcFr"];
       const poster = video.dataset[current === "en" ? "posterEn" : "posterFr"];
       const source = video.querySelector("source");
-      if (!source || source.getAttribute("src") === src) return;
+      const now = video.getAttribute("src") || (source && source.getAttribute("src"));
+      if (!src || now === src) return;
+      // On remplace la vidéo par son attribut src (plus fiable que <source>, surtout sur Safari).
       video.pause();
-      source.setAttribute("src", src);
+      video.querySelectorAll("source").forEach((s) => s.remove());
+      video.setAttribute("src", src);
       if (poster) video.setAttribute("poster", poster);
       video.querySelectorAll("a[href]").forEach((a) => a.setAttribute("href", src));
       video.load();
