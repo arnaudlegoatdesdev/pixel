@@ -26,10 +26,7 @@
   "pixels actifs sur 24": "active pixels out of 24",
   "Les": "The other",
   "autres ne consomment rien.": "use no power at all.",
-  "Présentation vidéo, 27 secondes": "Video presentation, 27 seconds",
-  "Une surface à 24 zones en action.": "A 24-zone surface in action.",
   "Ouvrir la présentation au format MP4": "Open the presentation as an MP4 file",
-  "La surface détecte une boîte à pizza et une canette, puis active le chaud sous l’une et le froid sous l’autre. L’application permet de choisir les zones à activer. Les autres restent au repos.": "The surface detects a pizza box and a can, then turns on heat under one and cold under the other. The app lets you choose which zones to turn on. The others stay idle.",
   "Voir plus de vidéos": "See more videos",
   "Médaille d'or et Prix Léonard de Vinci.": "Gold Medal and Leonardo da Vinci Prize.",
   "Au Concours Lépine 2024, Pix'el a reçu la Médaille d'or et le Prix Léonard de Vinci, décerné par Comexposium.": "At the Concours Lépine 2024, Pix'el received the Gold Medal and the Leonardo da Vinci Prize, awarded by Comexposium.",
@@ -166,7 +163,10 @@
   "Eau": "Water",
   "chauds": "hot",
   "froids": "cold",
-  "éteint": "off"
+  "éteint": "off",
+  "Présentation vidéo, 42 secondes": "Video presentation, 42 seconds",
+  "Une surface à 48 zones en action.": "A 48-zone surface in action.",
+  "Le froid sous le saumon, le chaud sous la cocotte : chaque zone est indépendante, et les autres ne consomment rien. Les premières scènes sont une visualisation du concept ; la vidéo se termine sur le prototype réel.": "Cold under the salmon, heat under the casserole: each zone is independent, and the others use no power. The opening scenes are a concept visualisation; the video ends with the real prototype."
 };
 
   const FR = {};
@@ -233,6 +233,18 @@
     current = lang === "en" ? "en" : "fr";
     html.lang = current;
     translate(document.body, current);
+    // Vidéos qui existent en deux langues (data-src-fr / data-src-en).
+    document.querySelectorAll("video[data-src-en]").forEach((video) => {
+      const src = video.dataset[current === "en" ? "srcEn" : "srcFr"];
+      const poster = video.dataset[current === "en" ? "posterEn" : "posterFr"];
+      const source = video.querySelector("source");
+      if (!source || source.getAttribute("src") === src) return;
+      video.pause();
+      source.setAttribute("src", src);
+      if (poster) video.setAttribute("poster", poster);
+      video.querySelectorAll("a[href]").forEach((a) => a.setAttribute("href", src));
+      video.load();
+    });
     document.title = META[current].title;
     document.querySelector('meta[name="description"]')?.setAttribute("content", META[current].description);
     document.querySelectorAll("[data-lang-toggle]").forEach((btn) => {
